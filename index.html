@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#101011">
+  <meta name="description" content="Tobi Akano, a student in Toronto working on robotics, firmware and software. Selected projects, internships and background.">
+  <title>Tobi Akano — Robotics and software</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='8' fill='%23101011'/%3E%3Cpath fill='white' d='M3 10h26l-3 6h-8v22h-7V16H3zm29 0h4l10 28h-7l-2-6h-8l2-6h4l-1-5-7 17h-7z'/%3E%3C/svg%3E">
+  <script>
+    // Use a plain public email address and complete HTTPS URLs.
+    const links = {
+      email: "#TODO-email",
+      github: "#TODO-github-url",
+      linkedin: "#TODO-linkedin-url",
+      maxio: { source: "#TODO-maxio-github-url", demo: "#TODO-maxio-demo-url" }
+    };
+
+    // Default to dark. Only save a preference when the visitor chooses one.
+    try {
+      if (localStorage.getItem('tobi-theme') === 'light') {
+        document.documentElement.dataset.theme = 'light';
+      }
+    } catch { /* Opening a file locally can disable storage. */ }
+  </script>
+  <style>
+    :root {
+      color-scheme: dark;
+      --page: #101011;
+      --ink: #f5f5f5;
+      --text: #c0c0c4;
+      --subtle: #9b9ba1;
+      --line: #2b2b2e;
+      --outline: #414145;
+      --fill: #fafafa;
+      --hover: #dcdcdc;
+      --mono: "SFMono-Regular", ui-monospace, Menlo, Consolas, "Liberation Mono", monospace;
+      --sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    }
+    :root[data-theme="light"] {
+      color-scheme: light;
+      --page: #fcfcfc;
+      --ink: #171719;
+      --text: #46464a;
+      --subtle: #626268;
+      --line: #dedee1;
+      --outline: #c1c1c4;
+      --fill: #19191b;
+      --hover: #38383b;
+    }
+    * { box-sizing: border-box }
+    html { scroll-padding-top: 2rem }
+    body {
+      margin: 0;
+      background: var(--page);
+      color: var(--ink);
+      font: 400 1rem/1.6 var(--sans);
+      letter-spacing: -.015em;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1,h2,h3,p,ul,dl,dd { margin: 0 }
+    h1,h2,h3 { font-weight: 560; line-height: 1.15; text-wrap: balance }
+    ul { padding: 0; list-style: none }
+    a { color: inherit; text-decoration: none }
+    button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer }
+    :focus-visible { outline: 2px solid var(--ink); outline-offset: 5px }
+    ::selection { color: var(--page); background: var(--ink) }
+    svg { display: block; flex-shrink: 0 }
+    .icon {
+      width: 1.125rem;
+      height: 1.125rem;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.6;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .mono, .tags, code { font: 400 .8125rem/1.6 var(--mono); letter-spacing: -.015em }
+    .shell { width: min(57rem, 100% - 8rem); margin-inline: auto }
+    .skip { position: absolute; top: .5rem; left: .5rem; padding: .5rem; background: var(--page) }
+    .skip:not(:focus) { clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden }
+
+    /* Header */
+    header, nav, .location, .actions, .button, .heading, .signature { display: flex; align-items: center }
+    header {
+      min-height: 5rem;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+      gap: 1rem;
+    }
+    .brand { display: grid; place-items: center; height: 2.75rem }
+    .brand svg { width: 2.375rem; color: var(--ink) }
+    nav { gap: clamp(1rem, 3.1vw, 2.2rem); font-size: .94rem; color: var(--text) }
+    nav a, .back { display: inline-flex; align-items: center; min-height: 2.75rem }
+    nav a:hover, .back:hover, #theme:hover { color: var(--ink) }
+    #theme { display: none; width: 2rem; height: 2.75rem; place-items: center end; margin-left: -.75rem }
+    #theme.ready { display: grid }
+    #theme .icon { width: 1.25rem; height: 1.25rem }
+    :root:not([data-theme="light"]) .moon, [data-theme="light"] .sun { display: none }
+
+    /* Introduction */
+    .intro { padding-block: clamp(3.2rem, 6.3vw, 5.25rem) clamp(3.6rem, 6.8vw, 5.75rem) }
+    .heading { gap: 2rem; justify-content: space-between; align-items: baseline }
+    h1 { font-size: clamp(3.5rem, 6vw, 4.7rem); letter-spacing: -.052em; line-height: 1.06; margin-left: -.044em }
+    .location { color: var(--subtle); gap: .42rem; font-size: .875rem; white-space: nowrap }
+    .location svg { width: 1rem; height: 1rem }
+    .intro p { max-width: 33.5rem; margin-top: 1.22rem; font-size: clamp(1.125rem, 1.65vw, 1.32rem); line-height: 1.5; letter-spacing: -.026em; color: var(--text); text-wrap: pretty }
+    .actions { gap: .75rem; margin-top: 1.85rem }
+    .button {
+      min-height: 2.75rem;
+      padding: .6rem 1.15rem;
+      border-radius: .36rem;
+      font-size: .9375rem;
+      line-height: 1.25;
+      font-weight: 500;
+      justify-content: center;
+      gap: .55rem;
+      border: 1px solid var(--outline);
+    }
+    .button:hover { border-color: var(--subtle) }
+    .primary { color: var(--page); background: var(--fill); border-color: var(--fill); font-weight: 550 }
+    .primary:hover { background: var(--hover); border-color: var(--hover) }
+    .button svg { width: 1.05rem; height: 1.05rem }
+
+    /* Work index */
+    h2 { font-size: 1.55rem; letter-spacing: -.042em }
+    .work h2 { margin-bottom: 1.55rem }
+    .project {
+      display: grid;
+      grid-template-columns: 12rem minmax(0, 1fr);
+      column-gap: clamp(1.8rem, 4vw, 3.3rem);
+      padding-block: 1.8rem;
+      border-top: 1px solid var(--line);
+    }
+    .project h3 { font-size: 1.13rem; letter-spacing: -.028em; line-height: 1.45; font-weight: 550 }
+    .context { font-size: .92rem; color: var(--subtle); margin-top: .3rem; line-height: 1.5 }
+    .detail p, .biography p, .skills dd { color: var(--text); text-wrap: pretty }
+    .detail p { max-width: 40rem }
+    .tags { display: flex; flex-wrap: wrap; margin-top: .72rem; color: var(--subtle); gap: .15rem 1.25rem; overflow: hidden }
+    .tags li { position: relative }
+    .tags li + li::before { position: absolute; content: "/"; color: var(--subtle); left: -.875rem }
+    .project-links { display: flex; gap: 1.25rem; margin-top: .85rem; font-size: .9375rem }
+    .project-links:empty { display: none }
+    .project-links a, .contacts a { text-decoration: underline; text-underline-offset: .25em; text-decoration-color: var(--outline) }
+    .project-links a:hover, .contacts a:hover { text-decoration-color: currentColor }
+
+    /* Profile and footer */
+    .block {
+      border-top: 1px solid var(--line);
+      padding-block: clamp(2.6rem, 5vw, 4rem);
+      display: grid;
+      grid-template-columns: 12rem minmax(0, 1fr);
+      column-gap: clamp(1.8rem, 4vw, 3.3rem);
+      align-items: start;
+    }
+    .biography { max-width: 39rem }
+    .biography p + p { margin-top: 1rem }
+    .skills div { display: grid; grid-template-columns: 9.6rem 1fr; gap: .9rem }
+    .skills div + div { margin-top: 1rem }
+    dt { font-weight: 500 }
+    .contacts { display: flex; flex-wrap: wrap; gap: 1.4rem clamp(1.25rem, 4.6vw, 4rem) }
+    .contacts li { display: grid; gap: .22rem; min-width: 0 }
+    .contacts a { overflow-wrap: anywhere }
+    .contacts code { color: var(--subtle) }
+    .signature { min-height: 5rem; justify-content: space-between; border-top: 1px solid var(--line); font-size: .89rem; color: var(--subtle) }
+    @media (max-width: 56rem) {
+      .shell { width: calc(100% - 5rem) }
+      .block, .project { column-gap: 1.6rem }
+      .contacts { column-gap: 1.25rem }
+      .skills div { grid-template-columns: 1fr; gap: .18rem }
+    }
+    @media (max-width: 43rem) {
+      .shell { width: calc(100% - 2 * clamp(1.25rem, 6vw, 2.5rem)) }
+      header { min-height: 4.25rem; gap: .75rem }
+      .brand svg { width: 2rem }
+      nav { gap: clamp(.75rem, 3.9vw, 1.5rem); font-size: .875rem }
+      #theme { width: 1.85rem; margin-left: -.7rem }
+      #theme .icon { width: 1.125rem; height: 1.125rem }
+      .heading { flex-direction: column; gap: 1rem }
+      .location { order: -1; font-size: .8125rem }
+      .intro { padding-block: 2.85rem 3.65rem }
+      h1 { font-size: clamp(2.8rem, 13.3vw, 3.7rem) }
+      .intro p { margin-top: 1rem; max-width: 29rem }
+      .actions { margin-top: 1.5rem }
+      h2 { font-size: 1.4rem }
+      .project, .block { grid-template-columns: 1fr }
+      .project { row-gap: .75rem; padding-block: 1.5rem }
+      .project h3 { font-size: 1.125rem }
+      .context { font-size: .875rem; margin-top: .15rem }
+      .tags { margin-top: .65rem; font-size: .78rem }
+      .work h2 { margin-bottom: 1.2rem }
+      .block { row-gap: 1.5rem }
+      .contacts { display: grid; gap: 1rem }
+      .contacts li { display: flex; justify-content: space-between; gap: 1rem; align-items: center }
+      .contacts a { padding-block: .5rem }
+      .signature { min-height: 4.5rem }
+    }
+    @media (max-width: 23.5rem) {
+      header { gap: .35rem }
+      nav { gap: .75rem }
+      .brand svg { width: 1.8rem }
+      .button { padding-inline: .95rem }
+    }
+    @media (max-width: 21.5rem) {
+      .shell { width: calc(100% - 2rem) }
+      nav { gap: .58rem }
+      .actions { gap: .5rem }
+      .button { padding-inline: .75rem }
+    }
+    @media (max-width: 19.5rem) {
+      header, nav, .actions { flex-wrap: wrap }
+      .brand { display: none }
+      .contacts li { display: grid; gap: .1rem }
+    }
+    @media print {
+      :root { --page:white; --ink:black; --line:#ccc; --text:#222; --subtle:#444 }
+      header, .actions, .back { display:none }
+      .shell { width: 100% }
+      .intro, .block, .project { padding-block: 1rem; break-inside: avoid }
+      .location { order: 0 }
+    }
+  </style>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="shell">
+    <header>
+      <a href="#top" class="brand" aria-label="Tobi Akano, home">
+        <svg aria-hidden="true" viewBox="0 0 46 28" fill="currentColor">
+          <path d="M0 0h26l-2.6 5.8h-8.8V28H8V5.8H0zM29 0h5.8L46 28h-7l-2.2-6H28l2.2-5.6h4.5L31.9 9l-7.3 19h-6.8z"/>
+        </svg>
+      </a>
+      <nav aria-label="Main">
+        <a href="#projects">Projects</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+        <button type="button" id="theme" aria-label="Use light theme">
+          <svg class="icon sun" aria-hidden="true" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4L19 5"/>
+          </svg>
+          <svg class="icon moon" aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M20.9 14.3A9.2 9.2 0 0 1 9.7 3.1 9.1 9.1 0 1 0 20.9 14.3Z"/>
+          </svg>
+        </button>
+      </nav>
+    </header>
+
+    <main id="main">
+      <div class="intro">
+        <div class="heading">
+          <h1>Tobi Akano</h1>
+          <span class="location mono">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M19.5 10c0 5-7.5 12-7.5 12S4.5 15 4.5 10a7.5 7.5 0 1 1 15 0Z"/>
+              <circle cx="12" cy="10" r="2.6"/>
+            </svg>Toronto, Canada
+          </span>
+        </div>
+        <p>I build robots and write the software that runs them. I’m interested in mechatronics and the chips that power AI.</p>
+        <div class="actions">
+          <a class="button primary" href="#projects">View Projects</a>
+          <a class="button" href="#contact">
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+              <rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/>
+            </svg>Contact
+          </a>
+        </div>
+      </div>
+
+      <section class="work" id="projects" aria-labelledby="work-title">
+        <h2 id="work-title">Selected projects</h2>
+        <article class="project">
+          <div>
+            <h3>Maxio</h3>
+            <p class="context">World Robot Olympiad</p>
+          </div>
+          <div class="detail">
+            <p>Our team designed a robot to flag possible infections using vital signs. I built the hardware, developed the interface and wrote part of the firmware.</p>
+            <ul class="tags" aria-label="Maxio skills">
+              <li>Robotics</li><li>Firmware</li><li>UI development</li>
+            </ul>
+            <div class="project-links" id="maxio-links"></div>
+          </div>
+        </article>
+        <article class="project">
+          <div>
+            <h3>Student records</h3>
+            <p class="context">Fermish internship</p>
+          </div>
+          <div class="detail">
+            <p>I optimized code, collected student information and updated records in a school database.</p>
+            <ul class="tags" aria-label="Student records skills">
+              <li>Databases</li><li>Code optimization</li>
+            </ul>
+          </div>
+        </article>
+        <article class="project">
+          <div>
+            <h3>Interface development</h3>
+            <p class="context">Ansapp summer internship</p>
+          </div>
+          <div class="detail">
+            <p>I worked with developers on the user interface and tested new features.</p>
+            <ul class="tags" aria-label="Interface development skills">
+              <li>UI development</li><li>Feature testing</li>
+            </ul>
+          </div>
+        </article>
+        <article class="project">
+          <div>
+            <h3>Software testing</h3>
+            <p class="context">Upperlink internship</p>
+          </div>
+          <div class="detail">
+            <p>My quality assurance work covered both the code and the user interface.</p>
+            <ul class="tags" aria-label="Software testing skills">
+              <li>Code testing</li><li>UI testing</li>
+            </ul>
+          </div>
+        </article>
+      </section>
+
+      <section class="block" id="about" aria-labelledby="about-title">
+        <h2 id="about-title">About</h2>
+        <div class="biography">
+          <p>I’m Oluwatobiloba Tim Akano. I go by Tobi. I studied at Juilliard Academy in Lagos, Nigeria, and I’m finishing my Ontario Secondary School Diploma at The Great Lakes College of Toronto.</p>
+          <p>I led the Jabot Robotics Club and represented Nigeria at the World Robot Olympiad. I also coached a team that placed second in a regional robotics competition in Nigeria and spent over 60 hours teaching at schools and camps.</p>
+          <p>I plan to study Mechatronics Engineering and work on semiconductors for AI infrastructure.</p>
+        </div>
+      </section>
+
+      <section class="block" id="skills" aria-labelledby="skills-title">
+        <h2 id="skills-title">Skills</h2>
+        <dl class="skills">
+          <div><dt>Embedded</dt><dd>Robotics, hardware assembly, firmware development</dd></div>
+          <div><dt>Software</dt><dd>UI development, code optimization, database updates</dd></div>
+          <div><dt>Quality assurance</dt><dd>Code, interface and feature testing</dd></div>
+        </dl>
+      </section>
+    </main>
+
+    <footer id="contact">
+      <div class="block">
+        <h2>Contact</h2>
+        <ul class="contacts">
+          <li data-destination="email"><span>Email</span><code>#TODO-email</code></li>
+          <li data-destination="github"><span>GitHub</span><code>#TODO-github-url</code></li>
+          <li data-destination="linkedin"><span>LinkedIn</span><code>#TODO-linkedin-url</code></li>
+        </ul>
+      </div>
+      <div class="signature">
+        <span>© Tobi Akano</span>
+        <a class="back" href="#top">Back to top</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    function makeLink(label, href) {
+      const a = document.createElement('a');
+      a.href = href;
+      a.textContent = label;
+      return a;
+    }
+
+    function validURL(value) {
+      try { return new URL(value).protocol === 'https:'; }
+      catch { return false; }
+    }
+
+    // Missing destinations stay plain text. Never link visitors to a dummy URL.
+    for (const item of document.querySelectorAll('[data-destination]')) {
+      const key = item.dataset.destination;
+      const value = links[key].trim();
+      const email = key === 'email';
+      const ready = email ? /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value) : validURL(value);
+      if (ready) {
+        item.replaceChildren(makeLink(email ? value : item.firstElementChild.textContent,
+                                     email ? 'mailto:' + value : value));
+      }
+    }
+
+    for (const [name, url] of Object.entries(links.maxio)) {
+      if (!validURL(url)) continue;
+      const title = name === 'demo' ? 'Live demo' : 'Source code';
+      document.querySelector('#maxio-links').append(makeLink(title, url));
+    }
+
+    const root = document.documentElement;
+    const themeButton = document.querySelector('#theme');
+    function updateThemeControl() {
+      const light = root.dataset.theme === 'light';
+      const label = light ? 'Use dark theme' : 'Use light theme';
+      themeButton.setAttribute('aria-label', label);
+      themeButton.title = label;
+      document.querySelector('meta[name="theme-color"]').content = light ? '#fcfcfc' : '#101011';
+    }
+
+    themeButton.addEventListener('click', () => {
+      root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
+      updateThemeControl();
+      try { localStorage.setItem('tobi-theme', root.dataset.theme); } catch {}
+    });
+    themeButton.classList.add('ready');
+    updateThemeControl();
+  </script>
+</body>
+</html>
